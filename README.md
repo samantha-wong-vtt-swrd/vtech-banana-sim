@@ -4,7 +4,7 @@ An x86 simulator for the **VTech Time & Fun Banana** (1981), VTech's first gener
 
 ## About the Original Game
 
-The Time & Fun Banana was released in 1981 as part of VTech's Time & Fun series of LCD handheld games. Two banana peels sit on the ground at left and right positions. Pedestrians walk along upper and lower paths toward the peels. You control a character who can stand at the left or right position to cover the peel before a pedestrian reaches it. Each miss causes an ambulance icon to appear, and five misses ends the game.
+The Time & Fun Banana was released in 1981 as part of VTech's Time & Fun series of LCD handheld games. Four banana peels are placed in a 2x2 grid: two on the upper walkway and two on the lower walkway. Pedestrians walk along these paths toward the peels. You control a worker on the middle walkway who can move to any of the four peel positions to cover them before a pedestrian slips. The original device has four directional buttons (upper-left, upper-right, lower-left, lower-right) to reach each peel. Each miss causes an ambulance icon to appear, and five misses ends the game.
 
 - **Game A**: Easier difficulty (slower pedestrian speed)
 - **Game B**: Harder difficulty (faster pedestrian speed)
@@ -50,13 +50,15 @@ make
 
 | Key | Action |
 |-----|--------|
-| Left Arrow / A | Move to left position (cover left banana peel) |
-| Right Arrow / D | Move to right position (cover right banana peel) |
+| Q | Cover upper-left banana peel |
+| W | Cover upper-right banana peel |
+| A | Cover lower-left banana peel |
+| S | Cover lower-right banana peel |
 | 1 | Start Game A (easy) |
 | 2 | Start Game B (hard) |
 | T | Switch to clock/time mode |
 | M | Toggle alarm |
-| Q / Escape | Quit |
+| Escape | Quit |
 
 ## Architecture
 

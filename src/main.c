@@ -68,10 +68,14 @@ int main(int argc, char *argv[]) {
 
         case MODE_GAME_A:
         case MODE_GAME_B:
-            if (btn == BTN_LEFT)
-                game_move_left(&game, now);
-            else if (btn == BTN_RIGHT)
-                game_move_right(&game, now);
+            if (btn == BTN_UPPER_LEFT)
+                game_move(&game, POS_UPPER_LEFT, now);
+            else if (btn == BTN_UPPER_RIGHT)
+                game_move(&game, POS_UPPER_RIGHT, now);
+            else if (btn == BTN_LOWER_LEFT)
+                game_move(&game, POS_LOWER_LEFT, now);
+            else if (btn == BTN_LOWER_RIGHT)
+                game_move(&game, POS_LOWER_RIGHT, now);
             else if (btn == BTN_TIME)
                 game.mode = MODE_CLOCK;
 

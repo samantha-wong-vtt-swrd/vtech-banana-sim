@@ -6,8 +6,10 @@
 
 typedef enum {
     BTN_NONE,
-    BTN_LEFT,
-    BTN_RIGHT,
+    BTN_UPPER_LEFT,
+    BTN_UPPER_RIGHT,
+    BTN_LOWER_LEFT,
+    BTN_LOWER_RIGHT,
     BTN_GAME_A,
     BTN_GAME_B,
     BTN_TIME,

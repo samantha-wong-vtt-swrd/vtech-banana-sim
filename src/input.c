@@ -11,12 +11,18 @@ ButtonInput input_poll(void) {
         }
         if (event.type == SDL_KEYDOWN) {
             switch (event.key.keysym.sym) {
-            case SDLK_LEFT:
+            case SDLK_q:
+            case SDLK_KP_7:
+                return BTN_UPPER_LEFT;
+            case SDLK_w:
+            case SDLK_KP_9:
+                return BTN_UPPER_RIGHT;
             case SDLK_a:
-                return BTN_LEFT;
-            case SDLK_RIGHT:
-            case SDLK_d:
-                return BTN_RIGHT;
+            case SDLK_KP_1:
+                return BTN_LOWER_LEFT;
+            case SDLK_s:
+            case SDLK_KP_3:
+                return BTN_LOWER_RIGHT;
             case SDLK_1:
                 return BTN_GAME_A;
             case SDLK_2:
@@ -26,7 +32,6 @@ ButtonInput input_poll(void) {
             case SDLK_m:
                 return BTN_ALARM;
             case SDLK_ESCAPE:
-            case SDLK_q:
                 quit_requested = true;
                 return BTN_QUIT;
             default:

@@ -8,7 +8,7 @@
 #define MAX_SCORE       9999
 #define IDLE_TIMEOUT_MS 30000
 
-#define NUM_PATHS       4
+#define NUM_PEELS       4
 #define STEPS_PER_PATH  4
 
 typedef enum {
@@ -20,8 +20,10 @@ typedef enum {
 } GameMode;
 
 typedef enum {
-    POS_LEFT,
-    POS_RIGHT
+    POS_UPPER_LEFT  = 0,
+    POS_UPPER_RIGHT = 1,
+    POS_LOWER_LEFT  = 2,
+    POS_LOWER_RIGHT = 3
 } PlayerPos;
 
 typedef enum {
@@ -33,7 +35,7 @@ typedef enum {
 
 typedef struct {
     PedState state;
-    int      path;
+    int      peel_target;
     int      step;
     bool     from_left;
 } Pedestrian;
@@ -52,15 +54,14 @@ typedef struct {
     uint32_t    spawn_timer;
     uint32_t    spawn_interval_ms;
     uint32_t    slip_anim_timer;
-    int         slip_anim_path;
+    int         slip_anim_peel;
     bool        running;
 } GameState;
 
 void game_init(GameState *state);
 void game_start(GameState *state, GameMode mode);
 void game_update(GameState *state, uint32_t now_ms);
-void game_move_left(GameState *state, uint32_t now_ms);
-void game_move_right(GameState *state, uint32_t now_ms);
+void game_move(GameState *state, PlayerPos pos, uint32_t now_ms);
 void game_reset(GameState *state);
 
 #endif

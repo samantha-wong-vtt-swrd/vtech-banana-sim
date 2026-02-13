@@ -89,51 +89,91 @@ static void draw_ambulance_icon(SDL_Renderer *r, int x, int y) {
     fill_rect(r, x + 12, y + 8, 3, 3);
 }
 
-static void draw_building_left(SDL_Renderer *r) {
+static void draw_awning(SDL_Renderer *r) {
     set_seg_off(r);
-    fill_rect(r, 5, 60, 50, 180);
-    fill_rect(r, 5, 50, 30, 10);
+    fill_rect(r, 10, 45, 80, 8);
+    for (int i = 0; i < 8; i++) {
+        int xp = 10 + i * 10;
+        if (i % 2 == 0) set_seg_on(r); else set_seg_off(r);
+        fill_rect(r, xp, 53, 10, 6);
+    }
+    set_seg_off(r);
+    fill_rect(r, 10, 59, 80, 2);
+}
+
+static void draw_fountain(SDL_Renderer *r) {
+    set_seg_off(r);
+    fill_rect(r, 310, 55, 30, 20);
+    fill_rect(r, 315, 48, 20, 7);
+    fill_rect(r, 322, 42, 6, 6);
+    int cx = 325, cy = 35;
+    for (int i = 0; i < 7; i++) {
+        int dx = (i - 3) * 4;
+        int dy = -(7 - (i < 3 ? i : 6 - i) * 2);
+        fill_rect(r, cx + dx, cy + dy, 2, 2);
+    }
+}
+
+static void draw_car(SDL_Renderer *r) {
+    set_seg_off(r);
+    fill_rect(r, 5, 200, 45, 25);
+    fill_rect(r, 12, 190, 30, 12);
     set_bg(r);
-    fill_rect(r, 12, 75, 10, 12);
-    fill_rect(r, 32, 75, 10, 12);
-    fill_rect(r, 12, 100, 10, 12);
-    fill_rect(r, 32, 100, 10, 12);
-    fill_rect(r, 18, 195, 18, 45);
+    fill_rect(r, 15, 193, 10, 7);
+    fill_rect(r, 30, 193, 10, 7);
     set_seg_off(r);
-    fill_rect(r, 55, 120, 30, 4);
-    fill_rect(r, 55, 185, 30, 4);
+    fill_rect(r, 10, 225, 8, 8);
+    fill_rect(r, 35, 225, 8, 8);
 }
 
-static void draw_tree_right(SDL_Renderer *r) {
+static void draw_hydrant(SDL_Renderer *r) {
     set_seg_off(r);
-    fill_rect(r, 355, 180, 6, 60);
-    int cx = 358, cy = 140;
-    for (int dy = -30; dy <= 30; dy += 2) {
-        int hw = 25 - (dy < 0 ? -dy : dy) * 25 / 35;
-        if (hw > 0)
-            fill_rect(r, cx - hw, cy + dy, hw * 2, 2);
+    fill_rect(r, 358, 210, 12, 22);
+    fill_rect(r, 354, 215, 20, 5);
+    fill_rect(r, 360, 205, 8, 5);
+}
+
+static void draw_pave_upper(SDL_Renderer *r) {
+    set_seg_off(r);
+    fill_rect(r, 10, 62, LCD_WIDTH - 20, 2);
+    fill_rect(r, 10, 105, LCD_WIDTH - 20, 2);
+}
+
+static void draw_pave_middle(SDL_Renderer *r) {
+    set_seg_off(r);
+    fill_rect(r, 10, 130, LCD_WIDTH - 20, 2);
+    fill_rect(r, 10, 170, LCD_WIDTH - 20, 2);
+}
+
+static void draw_pave_lower(SDL_Renderer *r) {
+    set_seg_off(r);
+    fill_rect(r, 55, 175, LCD_WIDTH - 110, 2);
+    fill_rect(r, 55, 240, LCD_WIDTH - 110, 2);
+    for (int row = 0; row < 3; row++) {
+        for (int col = 0; col < 5; col++) {
+            int xp = 60 + col * 56;
+            int yp = 180 + row * 20;
+            set_seg_off(r);
+            fill_rect(r, xp, yp, 50, 18);
+            set_bg(r);
+            fill_rect(r, xp + 1, yp + 1, 48, 16);
+        }
     }
 }
 
-static void draw_street(SDL_Renderer *r) {
-    set_seg_off(r);
-    fill_rect(r, 55, 122, LCD_WIDTH - 110, 3);
-    fill_rect(r, 55, 187, LCD_WIDTH - 110, 3);
-    fill_rect(r, 55, 240, LCD_WIDTH - 110, 3);
-
-    for (int x = 70; x < LCD_WIDTH - 70; x += 16) {
-        fill_rect(r, x, 155, 8, 2);
-        fill_rect(r, x, 215, 8, 2);
-    }
-}
-
-static void draw_banana_peel(SDL_Renderer *r, int x, int y) {
+static void draw_peel_marker(SDL_Renderer *r, int x, int y) {
     set_seg_on(r);
-    fill_rect(r, x, y + 4, 14, 4);
-    fill_rect(r, x + 2, y, 3, 4);
-    fill_rect(r, x + 9, y, 3, 4);
-    fill_rect(r, x + 5, y - 2, 4, 3);
+    fill_rect(r, x, y, 2, 8);
+    fill_rect(r, x + 6, y, 2, 8);
+    fill_rect(r, x - 1, y + 3, 10, 2);
+    fill_rect(r, x + 1, y + 1, 2, 2);
+    fill_rect(r, x + 5, y + 1, 2, 2);
+    fill_rect(r, x + 1, y + 5, 2, 2);
+    fill_rect(r, x + 5, y + 5, 2, 2);
 }
+
+static const int PEEL_X[NUM_PEELS] = {100, 280, 100, 280};
+static const int PEEL_Y[NUM_PEELS] = {90, 90, 220, 220};
 
 static void draw_person_walking(SDL_Renderer *r, int x, int y) {
     set_seg_on(r);
@@ -155,16 +195,23 @@ static void draw_person_slipped(SDL_Renderer *r, int x, int y) {
     fill_rect(r, x + 10, y + 14, 6, 3);
 }
 
-static void draw_player_char(SDL_Renderer *r, int x, int y) {
+static void draw_worker(SDL_Renderer *r, int x, int y, bool reaching_up) {
     set_seg_on(r);
-    fill_rect(r, x + 4, y, 8, 8);
-    fill_rect(r, x + 5, y + 8, 6, 14);
-    fill_rect(r, x, y + 10, 5, 4);
-    fill_rect(r, x + 11, y + 10, 5, 4);
-    fill_rect(r, x + 3, y + 22, 4, 8);
-    fill_rect(r, x + 9, y + 22, 4, 8);
-    fill_rect(r, x - 4, y + 6, 8, 3);
-    fill_rect(r, x + 12, y + 6, 8, 3);
+    fill_rect(r, x + 4, y + 2, 8, 8);
+    fill_rect(r, x + 5, y + 10, 6, 12);
+    fill_rect(r, x + 3, y + 22, 4, 7);
+    fill_rect(r, x + 9, y + 22, 4, 7);
+    if (reaching_up) {
+        fill_rect(r, x, y + 10, 5, 3);
+        fill_rect(r, x + 11, y + 10, 5, 3);
+        fill_rect(r, x - 2, y, 4, 12);
+        fill_rect(r, x + 14, y, 4, 12);
+    } else {
+        fill_rect(r, x, y + 12, 5, 3);
+        fill_rect(r, x + 11, y + 12, 5, 3);
+        fill_rect(r, x - 2, y + 12, 4, 12);
+        fill_rect(r, x + 14, y + 12, 4, 12);
+    }
 }
 
 static const uint8_t FONT_5X7[][5] = {
@@ -258,35 +305,36 @@ int lcd_init(LcdDisplay *lcd) {
 }
 
 static void draw_game_bg(SDL_Renderer *r) {
-    draw_building_left(r);
-    draw_tree_right(r);
-    draw_street(r);
-    draw_banana_peel(r, 120, 225);
-    draw_banana_peel(r, 265, 225);
+    draw_awning(r);
+    draw_fountain(r);
+    draw_car(r);
+    draw_hydrant(r);
+    draw_pave_upper(r);
+    draw_pave_middle(r);
+    draw_pave_lower(r);
+    for (int i = 0; i < NUM_PEELS; i++)
+        draw_peel_marker(r, PEEL_X[i], PEEL_Y[i]);
 }
 
 static int ped_x(const Pedestrian *p) {
-    int base_x;
-    bool left_side = (p->path == 0 || p->path == 2);
-    if (left_side) {
-        if (p->from_left)
-            base_x = 60 + p->step * 25;
-        else
-            base_x = 170 - p->step * 25;
+    int target = p->peel_target;
+    bool left_col = (target == POS_UPPER_LEFT || target == POS_LOWER_LEFT);
+    int dest_x = left_col ? 100 : 280;
+    if (p->from_left) {
+        int start = left_col ? 20 : 190;
+        return start + (dest_x - start) * p->step / STEPS_PER_PATH;
     } else {
-        if (p->from_left)
-            base_x = 220 + p->step * 25;
-        else
-            base_x = 330 - p->step * 25;
+        int start = left_col ? 180 : 370;
+        return start + (dest_x - start) * p->step / STEPS_PER_PATH;
     }
-    return base_x;
 }
 
 static int ped_y(const Pedestrian *p) {
-    if (p->path < 2)
-        return 128;
-    return 193;
+    int target = p->peel_target;
+    return (target == POS_UPPER_LEFT || target == POS_UPPER_RIGHT) ? 72 : 195;
 }
+
+static const int WORKER_X[NUM_PEELS] = {95, 275, 95, 275};
 
 void lcd_render(LcdDisplay *lcd, const GameState *state) {
     SDL_Renderer *r = lcd->renderer;
@@ -296,11 +344,11 @@ void lcd_render(LcdDisplay *lcd, const GameState *state) {
     draw_game_bg(r);
 
     if (state->mode == MODE_GAME_A)
-        draw_text(r, 70, 8, "GAME A", 2);
+        draw_text(r, 10, 8, "GAME A", 2);
     else if (state->mode == MODE_GAME_B)
-        draw_text(r, 70, 8, "GAME B", 2);
+        draw_text(r, 10, 8, "GAME B", 2);
 
-    draw_score(r, LCD_WIDTH - 120, 8, state->score);
+    draw_score(r, 160, 8, state->score);
 
     for (int i = 0; i < state->misses && i < MAX_MISSES; i++) {
         draw_ambulance_icon(r, LCD_WIDTH - 25, 40 + i * 16);
@@ -314,15 +362,16 @@ void lcd_render(LcdDisplay *lcd, const GameState *state) {
         draw_person_walking(r, px, py);
     }
 
-    if (state->slip_anim_path >= 0) {
-        int sx = (state->slip_anim_path == 0 || state->slip_anim_path == 2) ? 115 : 260;
-        int sy = state->slip_anim_path < 2 ? 126 : 191;
-        draw_person_slipped(r, sx, sy);
+    if (state->slip_anim_peel >= 0) {
+        int sp = state->slip_anim_peel;
+        draw_person_slipped(r, PEEL_X[sp] - 4, PEEL_Y[sp] - 6);
     }
 
-    int player_x = (state->player_pos == POS_LEFT) ? 110 : 255;
-    int player_y = 200;
-    draw_player_char(r, player_x, player_y);
+    int pp = (int)state->player_pos;
+    bool reaching_up = (pp == POS_UPPER_LEFT || pp == POS_UPPER_RIGHT);
+    int wx = WORKER_X[pp];
+    int wy = 132;
+    draw_worker(r, wx, wy, reaching_up);
 
     SDL_RenderPresent(r);
 }
@@ -333,14 +382,12 @@ void lcd_render_title(LcdDisplay *lcd) {
     SDL_RenderClear(r);
 
     draw_text(r, 100, 40, "VTECH", 4);
-    draw_text(r, 60, 100, "TIME AND FUN", 3);
-    draw_text(r, 120, 160, "BANANA", 3);
-
+    draw_text(r, 50, 100, "TIME AND FUN", 3);
+    draw_text(r, 120, 155, "BANANA", 3);
     set_seg_off(r);
-    fill_rect(r, 80, 210, 240, 2);
-
-    draw_text(r, 80, 225, "1 GAME A  2 GAME B", 2);
-    draw_text(r, 100, 255, "T TIME  Q QUIT", 2);
+    fill_rect(r, 80, 205, 240, 2);
+    draw_text(r, 55, 220, "1 GAME A  2 GAME B", 2);
+    draw_text(r, 75, 250, "T TIME  ESC QUIT", 2);
 
     SDL_RenderPresent(r);
 }
@@ -358,7 +405,7 @@ void lcd_render_game_over(LcdDisplay *lcd, int score) {
 
     draw_text(r, 150, 150, "SCORE", 3);
     draw_score(r, 150, 190, score);
-    draw_text(r, 80, 240, "1 GAME A  2 GAME B", 2);
+    draw_text(r, 55, 245, "1 GAME A  2 GAME B", 2);
 
     SDL_RenderPresent(r);
 }
@@ -368,8 +415,8 @@ void lcd_render_clock(LcdDisplay *lcd, int hours, int minutes, int seconds) {
     set_bg(r);
     SDL_RenderClear(r);
 
-    draw_building_left(r);
-    draw_tree_right(r);
+    draw_awning(r);
+    draw_fountain(r);
 
     char buf[16];
     snprintf(buf, sizeof(buf), "%02d:%02d:%02d", hours, minutes, seconds);
