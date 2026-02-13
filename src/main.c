@@ -86,6 +86,9 @@ int main(int argc, char *argv[]) {
                 prev_misses = game.misses;
             }
 
+            if (game.mode == MODE_GAME_OVER)
+                sound_game_over(&snd);
+
             lcd_render(&lcd, &game);
             break;
 
@@ -119,14 +122,12 @@ int main(int argc, char *argv[]) {
                 game.spawn_timer = now;
                 prev_score = 0;
                 prev_misses = 0;
-                sound_game_over(&snd);
             } else if (btn == BTN_GAME_B) {
                 game_start(&game, MODE_GAME_B);
                 game.last_input_time = now;
                 game.spawn_timer = now;
                 prev_score = 0;
                 prev_misses = 0;
-                sound_game_over(&snd);
             }
             break;
         }

@@ -4,7 +4,7 @@ An x86 simulator for the **VTech Time & Fun Banana** (1981), VTech's first gener
 
 ## About the Original Game
 
-The Time & Fun Banana was released in 1981 as part of VTech's Time & Fun series of LCD handheld games. The gameplay is similar to Nintendo's Manhole Game & Watch: you must keep pedestrians from slipping on banana peels in the streets. Each miss causes an ambulance to appear, and five misses ends the game.
+The Time & Fun Banana was released in 1981 as part of VTech's Time & Fun series of LCD handheld games. Two banana peels sit on the ground at left and right positions. Pedestrians walk along upper and lower paths toward the peels. You control a character who can stand at the left or right position to cover the peel before a pedestrian reaches it. Each miss causes an ambulance icon to appear, and five misses ends the game.
 
 - **Game A**: Easier difficulty (slower pedestrian speed)
 - **Game B**: Harder difficulty (faster pedestrian speed)
@@ -50,8 +50,8 @@ make
 
 | Key | Action |
 |-----|--------|
-| Left Arrow / A | Move player left (cover left banana peel) |
-| Right Arrow / D | Move player right (cover right banana peel) |
+| Left Arrow / A | Move to left position (cover left banana peel) |
+| Right Arrow / D | Move to right position (cover right banana peel) |
 | 1 | Start Game A (easy) |
 | 2 | Start Game B (hard) |
 | T | Switch to clock/time mode |

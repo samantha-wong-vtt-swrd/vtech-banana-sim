@@ -2,16 +2,18 @@
 #include <stdlib.h>
 #include <string.h>
 
-static void spawn_pedestrian(GameState *state) {
-    if (state->active_pedestrians >= MAX_PEDESTRIANS)
-        return;
+static bool path_is_left(int path) {
+    return path == 0 || path == 2;
+}
 
+static void spawn_pedestrian(GameState *state, uint32_t now_ms) {
+    (void)now_ms;
     for (int i = 0; i < MAX_PEDESTRIANS; i++) {
-        if (!state->pedestrians[i].occupied) {
-            state->pedestrians[i].occupied = true;
-            state->pedestrians[i].progress = 0;
-            state->pedestrians[i].lane = rand() % NUM_LANES;
-            state->active_pedestrians++;
+        if (state->peds[i].state == PED_INACTIVE) {
+            state->peds[i].state = PED_WALKING;
+            state->peds[i].path = rand() % NUM_PATHS;
+            state->peds[i].step = 0;
+            state->peds[i].from_left = (rand() % 2 == 0);
             return;
         }
     }
@@ -21,8 +23,7 @@ void game_init(GameState *state) {
     memset(state, 0, sizeof(GameState));
     state->mode = MODE_TITLE;
     state->running = true;
-    state->peel_left = true;
-    state->peel_right = true;
+    state->slip_anim_path = -1;
 }
 
 void game_start(GameState *state, GameMode mode) {
@@ -30,16 +31,15 @@ void game_start(GameState *state, GameMode mode) {
     state->score = 0;
     state->misses = 0;
     state->player_pos = POS_LEFT;
-    state->active_pedestrians = 0;
-    state->peel_left = true;
-    state->peel_right = true;
-    memset(state->pedestrians, 0, sizeof(state->pedestrians));
+    state->slip_anim_path = -1;
+    state->slip_anim_timer = 0;
+    memset(state->peds, 0, sizeof(state->peds));
 
     if (mode == MODE_GAME_A) {
-        state->tick_interval_ms = 500;
-        state->spawn_interval_ms = 2000;
+        state->tick_interval_ms = 600;
+        state->spawn_interval_ms = 1800;
     } else {
-        state->tick_interval_ms = 300;
+        state->tick_interval_ms = 400;
         state->spawn_interval_ms = 1200;
     }
 
@@ -56,8 +56,15 @@ void game_update(GameState *state, uint32_t now_ms) {
         return;
     }
 
+    if (state->slip_anim_path >= 0) {
+        if (now_ms - state->slip_anim_timer > 400) {
+            state->slip_anim_path = -1;
+        }
+        return;
+    }
+
     if (now_ms - state->spawn_timer >= state->spawn_interval_ms) {
-        spawn_pedestrian(state);
+        spawn_pedestrian(state, now_ms);
         state->spawn_timer = now_ms;
     }
 
@@ -67,45 +74,47 @@ void game_update(GameState *state, uint32_t now_ms) {
     state->last_tick = now_ms;
 
     for (int i = 0; i < MAX_PEDESTRIANS; i++) {
-        if (!state->pedestrians[i].occupied)
+        if (state->peds[i].state != PED_WALKING)
             continue;
 
-        state->pedestrians[i].progress++;
+        state->peds[i].step++;
 
-        int lane = state->pedestrians[i].lane;
-        bool on_left_side = (lane < NUM_LANES / 2);
-        bool peel_active = on_left_side ? state->peel_left : state->peel_right;
-        bool player_covering;
+        if (state->peds[i].step >= STEPS_PER_PATH) {
+            int path = state->peds[i].path;
+            bool need_left = path_is_left(path);
+            bool player_covering = need_left
+                ? (state->player_pos == POS_LEFT)
+                : (state->player_pos == POS_RIGHT);
 
-        if (on_left_side)
-            player_covering = (state->player_pos == POS_LEFT);
-        else
-            player_covering = (state->player_pos == POS_RIGHT);
-
-        if (state->pedestrians[i].progress >= 3 && peel_active) {
             if (player_covering) {
+                state->peds[i].state = PED_SAFE;
                 if (state->score < MAX_SCORE)
                     state->score++;
             } else {
+                state->peds[i].state = PED_SLIPPED;
                 state->misses++;
+                state->slip_anim_path = path;
+                state->slip_anim_timer = now_ms;
             }
-            state->pedestrians[i].occupied = false;
-            state->active_pedestrians--;
-        } else if (state->pedestrians[i].progress >= 5) {
-            state->pedestrians[i].occupied = false;
-            state->active_pedestrians--;
+        }
+    }
+
+    for (int i = 0; i < MAX_PEDESTRIANS; i++) {
+        if (state->peds[i].state == PED_SAFE ||
+            state->peds[i].state == PED_SLIPPED) {
+            state->peds[i].state = PED_INACTIVE;
         }
     }
 
     if (state->misses >= MAX_MISSES)
         state->mode = MODE_GAME_OVER;
 
-    if (state->score >= 200 && state->score % 200 == 0) {
-        uint32_t new_spawn = state->spawn_interval_ms - 100;
-        if (new_spawn >= 400)
+    if (state->score > 0 && state->score % 100 == 0) {
+        uint32_t new_spawn = state->spawn_interval_ms - 50;
+        if (new_spawn >= 600)
             state->spawn_interval_ms = new_spawn;
         uint32_t new_tick = state->tick_interval_ms - 20;
-        if (new_tick >= 150)
+        if (new_tick >= 200)
             state->tick_interval_ms = new_tick;
     }
 }
